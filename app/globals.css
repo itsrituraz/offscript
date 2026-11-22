@@ -1,0 +1,27 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+:root{--bg:#F2F0E9;--fg:#181A1B;--mute:#686B66;--line:#D5D2C6;--acc:#1F5C46;--hl:#E6EE5A}
+.dark{--bg:#121413;--fg:#ECEBE4;--mute:#908F86;--line:#2A2D2B;--acc:#8FD3A8;--hl:#5E6B1A}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg)}
+::selection{background:var(--hl);color:#111}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ln{background:linear-gradient(var(--hl),var(--hl)) 0 100%/0 .45em no-repeat;transition:background-size .3s}
+.ln:hover{background-size:100% .45em}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.rise{animation:rise .35s ease-out}
+@keyframes draw{to{stroke-dashoffset:0}}
+.scribble path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.8s .3s ease-out forwards}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}.scribble path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+.prose-off{font-family:var(--f-serif);font-size:1.15rem;line-height:1.85;max-width:38rem}
+.prose-off p,.prose-off ul,.prose-off ol{margin:0 0 1.4em}
+.prose-off h2,.prose-off h3{font-weight:600;line-height:1.2;scroll-margin-top:5rem}
+.prose-off h2{font-size:1.7rem;margin:2.2em 0 .6em}
+.prose-off h3{font-size:1.3rem;margin:1.8em 0 .5em}
+.prose-off a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.prose-off blockquote{border-left:3px solid var(--acc);padding-left:1.2rem;margin:2em 0;font-size:1.35rem;font-style:italic;line-height:1.5}
+.prose-off ul{list-style:disc;padding-left:1.3rem}.prose-off ol{list-style:decimal;padding-left:1.3rem}
+.prose-off code{font-family:var(--f-sans);font-size:0.9em;padding:0.2em 0.4em;border-radius:4px;background:rgba(128,128,128,0.15)}
+.prose-off pre{padding:1.2em;border-radius:8px;background:var(--line);overflow-x:auto;margin:1.8em 0;font-size:0.95rem;line-height:1.6}
+.prose-off pre code{background:transparent;padding:0}
+.prose-off img{width:100%;margin:2em 0}
+.prose-off hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
